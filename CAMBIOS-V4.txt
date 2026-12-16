@@ -1,0 +1,12 @@
+PES 6 TR — v4 (cambio visual)
+
+- Paleta negro/rojo/blanco.
+- Nombre PES 6 TR en encabezado, pie y título del navegador.
+- No se modificó la base de datos ni las funciones de Supabase.
+
+ACTUALIZAR GITHUB:
+1. Abrí tu repositorio.
+2. Reemplazá src/style.css, src/main.jsx e index.html por los de este ZIP.
+3. Confirmá (Commit changes). Netlify redespliega automáticamente.
+
+No vuelvas a ejecutar el SQL ni a crear la función manage.
