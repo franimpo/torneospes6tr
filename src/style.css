@@ -68,3 +68,11 @@
 .final-numbers{font-weight:900;font-size:26px;color:#fb7185}.final-winner{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:8px;color:#f6d06e;font-size:14px;margin-top:6px}
 .final-goal-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.final-goal-fields input{text-align:center}
 @media(max-width:600px){.final-scoreboard{gap:8px;padding:18px 10px}.final-scoreboard strong{font-size:13px}.final-numbers{font-size:20px}}
+
+/* Torneos activos primero, historial de finalizados debajo. */
+.tournament-groups { display: flex; flex-direction: column; gap: 42px; }
+.tournament-group-heading { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 16px; }
+.tournament-group-heading h3 { margin: 4px 0 0; font-size: 1.3rem; }
+.tournament-group-finished { padding-top: 24px; border-top: 1px solid rgba(255,255,255,.13); }
+.tournament-group-finished .tournament-card { opacity: .83; }
+.tournament-group-finished .tournament-card:hover, .tournament-group-finished .tournament-card:focus-visible { opacity: 1; }
