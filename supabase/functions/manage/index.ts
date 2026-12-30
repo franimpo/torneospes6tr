@@ -54,8 +54,10 @@ serve(async (request) => {
     if (action === 'createTournament') {
       const name = str(data.name), season = str(data.season, 80), max = int(data.max_participants);
       const format = data.format === 'double' ? 'double' : 'single';
+      const playoff_spots = data.playoff_spots === undefined ? 0 : int(data.playoff_spots);
+      if (!(playoff_spots >= 0 && playoff_spots <= max)) return fail('Cantidad de clasificados inválida');
       if (!name || !(max >= 2 && max <= 64)) return fail('Ingresá nombre y cantidad de participantes (2 a 64)');
-      const { data: item, error } = await db.from('tournaments').insert({ name, season, max_participants: max, format }).select().single();
+      const { data: item, error } = await db.from('tournaments').insert({ name, season, max_participants: max, format, playoff_spots }).select().single();
       if (error) throw error;
       return json({ item });
     }
@@ -80,6 +82,7 @@ serve(async (request) => {
       if ('name' in data) { if (!str(data.name)) return fail('Nombre obligatorio'); patch.name = str(data.name); }
       if ('season' in data) patch.season = str(data.season, 80);
       if ('status' in data) { if (!['active','finished'].includes(String(data.status))) return fail('Estado inválido'); patch.status = data.status; }
+      if ('playoff_spots' in data) { const places=int(data.playoff_spots); if (!(places>=0 && places<=tournament.max_participants)) return fail('Cantidad de clasificados inválida'); patch.playoff_spots=places; }
       if (!Object.keys(patch).length) return fail('Sin cambios');
       const { error } = await db.from('tournaments').update(patch).eq('id', tournament_id);
       if (error) throw error;
@@ -142,6 +145,24 @@ serve(async (request) => {
         if (error) throw error;
       }
       return json({ ok:true });
+    }
+    if (action === 'setFinal') {
+      const first = data.first_id, second = data.second_id;
+      if (first === null && second === null) {
+        const {error}=await db.from('tournaments').update({finalist_a_id:null,finalist_b_id:null,finalist_a_score:null,finalist_b_score:null}).eq('id',tournament_id);
+        if(error)throw error;
+        return json({ok:true});
+      }
+      if (!uuid(first)||!uuid(second)||first===second) return fail('Seleccioná dos finalistas diferentes');
+      const {data: eligible,error:pe}=await db.from('participants').select('id').eq('tournament_id',tournament_id).in('id',[first,second]);
+      if(pe)throw pe;
+      if(eligible?.length!==2)return fail('Los finalistas deben pertenecer a este torneo');
+      const a=data.first_score,b=data.second_score;
+      if((a===null)!==(b===null))return fail('Completá ambos marcadores o dejá ambos pendientes');
+      if(a!==null && !(Number.isInteger(a)&&Number.isInteger(b)&&a>=0&&a<=99&&b>=0&&b<=99&&a!==b))return fail('Ingresá un resultado válido con un ganador');
+      const {error}=await db.from('tournaments').update({finalist_a_id:first,finalist_b_id:second,finalist_a_score:a,finalist_b_score:b}).eq('id',tournament_id);
+      if(error)throw error;
+      return json({ok:true});
     }
     if (action === 'setPointsDeduction') {
       if (!uuid(data.participant_id)) return fail('Participante inválido');

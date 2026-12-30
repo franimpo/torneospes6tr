@@ -34,3 +34,37 @@
 
 /* v8: partidos de un jugador dentro del torneo */
 .player-matches-heading{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.player-matches-heading h2{margin:4px 0}.player-matches-heading p{font-size:12px;margin:4px 0}.player-matches-stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;padding:20px 22px}.player-matches-stats>div{display:flex;flex-direction:column;align-items:center;gap:5px;padding:12px 5px;border-radius:9px;background:#222226;border:1px solid #333339}.player-matches-stats strong{font-size:24px;color:#fff}.player-matches-stats span{font-size:10px;letter-spacing:1px;color:#aaa}.player-matches-list{padding:0 22px 24px}.player-game{display:flex;align-items:center;gap:16px;min-height:72px;padding:13px 16px;border:1px solid #36363c;background:#202024;border-radius:9px;margin-bottom:9px}.player-game-round{flex:0 0 70px;color:#fda4af;font-size:12px;font-weight:700}.player-game-detail{display:flex;flex:1;min-width:0;flex-direction:column;gap:6px}.player-game-detail strong{font-size:13px;overflow-wrap:anywhere}.player-game-detail small{font-size:11px;color:#a1a1aa}.player-game-score{color:#fb7185;margin:0 6px;white-space:nowrap}.player-game-bye{border-style:dashed}.player-game-bye .player-game-detail{flex-direction:row;align-items:center;color:#aaa;font-size:13px}@media(max-width:600px){.player-matches-stats{padding:12px;gap:5px}.player-matches-stats strong{font-size:19px}.player-matches-list{padding:0 12px 18px}.player-game{padding:12px;gap:8px;flex-wrap:wrap}.player-game-round{flex-basis:52px}.player-game .btn{margin-left:auto}.player-matches-heading{gap:10px}}
+
+/* v9 — clasificación compacta, playoffs y resultados por jugador */
+.standings-controls{display:flex;align-items:center;justify-content:flex-end;gap:12px;flex-wrap:wrap}
+.standings.standings-compact{min-width:420px}
+.standings.standings-full{min-width:740px}
+.standings-compact th:nth-child(2){width:55%}
+.standings tr.playoff-qualified td:first-child{border-left:3px solid #32b877}
+.standings tr.playoff-qualified td{background-color:rgba(29,98,64,.12)}
+.standings tr.playoff-qualified .points{background-color:#3b2525}
+.standings tr.playoff-qualified .rank{color:#8becbb}
+.playoff-legend{margin:14px 20px 0;color:#bbd8c9;font-size:12px;display:flex;align-items:center;gap:9px}
+.playoff-legend-mark{display:inline-block;width:10px;height:10px;border-radius:3px;background:#32b877}
+.player-game.player-game-pending{background:#11263d;border-color:#326c9c}
+.player-game.player-game-pending .player-game-round,.player-game.player-game-pending .player-game-score{color:#8dd4ff}
+.player-game.player-game-win{background:#163027;border-color:#33875b}
+.player-game.player-game-win .player-game-round,.player-game.player-game-win .player-game-score{color:#86efac}
+.player-game.player-game-draw{background:#342c15;border-color:#8e752d}
+.player-game.player-game-draw .player-game-round,.player-game.player-game-draw .player-game-score{color:#fde68a}
+.player-game.player-game-loss{background:#3c1c22;border-color:#a04755}
+.player-game.player-game-loss .player-game-round,.player-game.player-game-loss .player-game-score{color:#fda4af}
+.player-game.player-game-administrative{background:#25252c;border-color:#59596b}
+.player-game.player-game-administrative .player-game-round{color:#c6c6d3}
+.profile-game-history{border-top:1px solid #38383e;margin-top:18px;padding-top:20px}
+.profile-game-history h3,.profile-game-history>p{margin-left:22px}
+.profile-game-history .player-game-round{flex-basis:125px}
+@media(max-width:600px){.standings-controls{width:100%;justify-content:space-between}.standings.standings-compact{min-width:0}.standings-compact .player-cell{min-width:128px}.profile-game-history .player-game-round{flex-basis:100%;}.profile-game-history h3,.profile-game-history>p{margin-left:12px}}
+
+/* Final fuera de la fase regular */
+.final-panel{margin-top:16px}.final-panel .panel-top{align-items:center}.final-panel .panel-top p{margin-top:6px}
+.final-scoreboard{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;text-align:center;gap:18px;padding:24px}
+.final-scoreboard strong{display:block;font-size:17px;color:#fff}.final-scoreboard small{display:block;margin-top:6px;font-size:12px;color:#a1a1aa}
+.final-numbers{font-weight:900;font-size:26px;color:#fb7185}.final-winner{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:8px;color:#f6d06e;font-size:14px;margin-top:6px}
+.final-goal-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.final-goal-fields input{text-align:center}
+@media(max-width:600px){.final-scoreboard{gap:8px;padding:18px 10px}.final-scoreboard strong{font-size:13px}.final-numbers{font-size:20px}}
